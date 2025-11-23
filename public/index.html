@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tạo Link Thanh Toán — PayOS</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="container">
+      <section class="card">
+        <header class="card-header">
+          <h1>Tạo Link Thanh Toán</h1>
+          <p class="lead">Nhập số tiền (VNĐ). Tên sản phẩm và mô tả được tạo ngẫu nhiên (KHÔNG DẤU, KHÔNG KHOẢNG TRẮNG, ≤25 ký tự).</p>
+        </header>
+
+        <form id="payment-form" action="/create-payment-link" method="post" class="form">
+          <label for="amount" class="label">Số tiền (VNĐ)</label>
+          <div class="input-row">
+            <input
+              id="amount"
+              name="amount"
+              type="number"
+              min="100"
+              step="100"
+              placeholder="Ví dụ: 2000"
+              required
+              value="2000"
+            />
+            <button type="button" id="random-amount" class="btn small">Random</button>
+          </div>
+
+          <div class="preview">
+            <strong>Preview (server sẽ dùng bản giống như này):</strong>
+            <div class="preview-row">
+              <div class="p-left">
+                <span class="p-title" id="preview-name">MItomHaoHaoly</span>
+                <span class="p-desc" id="preview-desc">Thanhtoandonhang</span>
+              </div>
+              <div class="p-right">
+                <span id="preview-amount">2.000 VNĐ</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="actions">
+            <button id="create-payment-link-btn" class="btn primary" type="submit">
+              Tạo Link thanh toán
+            </button>
+            <button id="preview-btn" class="btn ghost" type="button">Làm mới preview</button>
+          </div>
+
+          <p class="note">Gợi ý: số tiền tối thiểu 100 VNĐ. Nếu muốn preview chính xác hơn, nhấn "Làm mới preview".</p>
+        </form>
+      </section>
+
+      <footer class="footer">
+        <small>Powered by PayOS • Giao diện tối (dark) & responsive</small>
+      </footer>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
